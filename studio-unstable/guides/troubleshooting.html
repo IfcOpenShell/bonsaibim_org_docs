@@ -509,6 +509,29 @@ version by accident. To fix it uninstall it and download Python 3.11 build
 from <a class="reference external" href="https://github.com/IfcOpenShell/IfcOpenShell/releases">Github Releases</a>
 or from Blender extensions platform.</p>
 </li>
+<li><p><strong>I get an error saying “ModuleNotFoundError: No module named ‘ifcopenshell’”</strong></p>
+<p>Bonsai bundles <code class="docutils literal notranslate"><span class="pre">ifcopenshell</span></code> and its other Python dependencies as wheels.
+Blender extracts those wheels into a single folder shared by every
+installed extension (<code class="docutils literal notranslate"><span class="pre">extensions/.local/lib/pythonX.XX/site-packages/</span></code>),
+and it only refreshes that folder when an extension is enabled, disabled,
+installed or uninstalled. It never refreshes it on startup.</p>
+<p>If that refresh does not complete, for example because an update was
+interrupted, or because a file was still locked by a running Blender, the
+Bonsai extension is left in place while its dependencies are gone. Restarting
+Blender does not fix it, because startup does not trigger a refresh.</p>
+<p>Two situations commonly cause this:</p>
+<ul class="simple">
+<li><p>An update of Bonsai was interrupted or could not replace files that were
+still in use.</p></li>
+<li><p>You have more than one extension installed that bundles the same
+dependencies, such as <strong>Bonsai</strong> and <strong>BonsaiPR</strong>. They share one folder,
+so enabling or disabling either of them rewrites it, and a rewrite that
+cannot complete leaves both without dependencies.</p></li>
+</ul>
+<p>To fix it, go to <span class="menuselection">Edit ‣ Preferences ‣ Add-ons</span>, find
+Bonsai, <strong>disable</strong> it, then <strong>enable</strong> it again. Blender will re-extract the
+bundled wheels. Restart Blender afterwards.</p>
+</li>
 </ol>
 </section>
 <section id="saving-and-loading-blend-files">
