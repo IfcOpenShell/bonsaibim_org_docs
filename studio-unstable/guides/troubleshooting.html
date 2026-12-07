@@ -515,10 +515,13 @@ Blender extracts those wheels into a single folder shared by every
 installed extension (<code class="docutils literal notranslate"><span class="pre">extensions/.local/lib/pythonX.XX/site-packages/</span></code>),
 and it only refreshes that folder when an extension is enabled, disabled,
 installed or uninstalled. It never refreshes it on startup.</p>
-<p>If that refresh does not complete, for example because an update was
-interrupted, or because a file was still locked by a running Blender, the
-Bonsai extension is left in place while its dependencies are gone. Restarting
-Blender does not fix it, because startup does not trigger a refresh.</p>
+<p>Right after you install or update Bonsai, Blender may load it before it has
+extracted the new wheels. If so, restart Blender once.</p>
+<p>If the error persists after a restart, the refresh did not complete, for
+example because an update was interrupted, or because a file was still
+locked by a running Blender. The Bonsai extension is left in place while its
+dependencies are gone, and further restarts do not fix it, because startup
+does not trigger a refresh.</p>
 <p>Two situations commonly cause this:</p>
 <ul class="simple">
 <li><p>An update of Bonsai was interrupted or could not replace files that were
